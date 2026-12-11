@@ -1,10 +1,18 @@
 ---
 layout: null
 ---
-{%- comment -%} Add the Short before the collage, immediately after the welcome video. {%- endcomment -%}
+{%- comment -%} Add the Tecopa Island episodes immediately after the welcome video. {%- endcomment -%}
 {%- capture original -%}{%- include_relative _paint-yoga-base.html -%}{%- endcapture -%}
 {%- capture collage_start -%}<div class="collage" aria-label="Queen James art project photo collage">{%- endcapture -%}
 {%- capture short_then_collage %}
+<div role="region" id="tecopa-island" aria-label="Tecopa Island episodes">
+<section class="video-section spellcasters" id="helmet-build-short" aria-labelledby="helmet-build-short-title">
+  <h2 id="helmet-build-short-title">Tecopa Island · Episode 1: Building the Q-Series Smart Helmet</h2>
+  <div class="spellcasters-frame" style="aspect-ratio:9/16;width:min(100%,22rem);margin-inline:auto">
+    <iframe src="https://www.youtube-nocookie.com/embed/Kr4RM99KBfs" title="Melek Ta’us and the Crowned Q | Tecopa Island, Episode 1" width="315" height="560" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+  </div>
+  <p><a href="https://www.youtube.com/shorts/Kr4RM99KBfs" target="_blank" rel="noopener noreferrer">Watch Episode 1 on YouTube</a></p>
+</section>
 <section class="video-section spellcasters" id="q-series-short" aria-labelledby="q-series-short-title">
   <h2 id="q-series-short-title">Queen James Gets the Q-Series Smart Helmet</h2>
   <div class="spellcasters-frame" style="aspect-ratio:9/16;width:min(100%,22rem);margin-inline:auto">
@@ -19,5 +27,6 @@ layout: null
   </div>
   <p><a href="https://www.youtube.com/shorts/JWlnyCI7BKE" target="_blank" rel="noopener noreferrer">Watch on YouTube</a> · <a href="https://jaye-desert-stories.genuinebaton2.chatgpt.site/#jaye-mind-short">Visit Jaye’s Art Guardian site</a></p>
 </section>
+</div>
 {{ collage_start }}{%- endcapture -%}
 {{- original | replace_first: collage_start, short_then_collage -}}
