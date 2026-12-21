@@ -102,4 +102,58 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>
 {{ collage_start }}{%- endcapture -%}
-{{- original | replace_first: collage_start, short_then_collage -}}
+{%- capture artwork_gallery_end -%}
+{%- raw -%}
+<style>
+#artwork{max-width:64rem;margin:1.75rem auto;padding:0 .75rem;scroll-margin-top:1rem}
+#artwork>h2{margin:0 0 .35rem;font-size:clamp(1.65rem,4vw,2.2rem)}
+#artwork>p{margin:.35rem 0 1rem;line-height:1.5}
+#artwork .art-category{margin:0 0 1rem;padding:clamp(.7rem,2vw,1.1rem);border:1px solid #ffffff70;background:#07333bea;border-radius:.85rem;scroll-margin-top:1rem}
+#artwork h3{margin:0;color:#fff;font-size:clamp(1.2rem,3vw,1.5rem)}
+#artwork .art-category p{margin:.35rem 0 .75rem;color:#eaf6f6;line-height:1.4}
+#artwork .art-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem}
+#artwork .art-grid .photo{display:block;margin:0;width:100%;min-width:0;max-width:none;padding:0;aspect-ratio:1;background:#07262e;border-radius:.55rem}
+#artwork .art-grid .photo img{display:block;width:100%;height:100%;object-fit:contain}
+#artwork details{margin-top:.6rem}
+#artwork summary{cursor:pointer;min-height:44px;padding:.75rem .85rem;color:#fff;background:#11545c;border:1px solid #9bc7cb;border-radius:.5rem;font-weight:700;line-height:1.35}
+#artwork summary:hover{background:#17636c}
+#artwork summary:focus-visible,#artwork .photo:focus-visible{outline:3px solid #ffe18c;outline-offset:3px}
+#artwork details .art-grid{margin-top:.75rem}
+#artwork [hidden]{display:none}
+@media(max-width:660px){#artwork .art-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<script>(()=>{
+const old=document.querySelector('main > .collage[aria-label="Queen James art project photo collage"]');
+if(!old)return;
+const groups=[["paintings-drawings", "Paintings & Drawings", "Tarot paintings, vivid figures, and detailed drawings.", ["The Star tarot painting by Queen James", "El Sacerdote, a framed painting of a crowned green figure and crossed keys", "The Hermit tarot painting by Queen James", "El Mundo tarot painting by Queen James", "A gallery wall displaying colorful paintings and decorated objects", "Playful crowned pink Q characters with colorful James lettering in a desert illustration", "A colorful painting with a key, chest, spirals and smiling face", "A colorful horned face painting surrounded by patterned serpents", "A smiling figure with flowing spiral hair on a colorful canvas", "A painting of the colorful Paint Yoga trailer in the desert", "THE MESSIANIC SEAL - 2020", "THE HANGED MAN - 2022", "THE LOVER'S TAROT - 2022", "VENUS FLOWER TRAMP - 2021", "PANDORA'S BOX - 2020", "AZAZEL'S COMMANDMENTS", "THE NATIONAL DEBT - 2022", "LIEUTENANT DAN SIR ASHLEY BONES - 2020", "THE BEAST SYSTEM - 2022", "NAUGHTY D. BEAVER - 2021", "BEAST 1333 - 2020", "THE POPES HAT - 2021", "GANESH APPEARS IN KERN - 2021", "UNDINE - 2020", "WHEEL OF FORTURE - 2020", "THE FOOL - 2021", "E PLURIBUS UNUM - 2021", "THE MAGICIAN - 2021", "MULTIDIMENSIONAL - 2021", "THE BOTTOMLESS PIT - 2020", "HOPI PROPHECY - 2020", "GREAT DAY PAINTING - 2021", "Collection of Queen James paintings with Ace of Swords", "Colorful creature painting holding a cup", "Rainbow bird painting with spiraling feathers", "Long painted art panel in the studio", "Overhead view of a richly patterned painted panel", "Ace of Cups painting by Queen James", "King of Wands painting by Queen James", "Wheel of Fortune painting by Queen James", "El Diablo tarot painting by Queen James", "Spiral eye painting by Queen James", "The Magician painting by Queen James", "Collection of colorful tarot paintings by Queen James"]], ["staffs-walking-sticks", "Staffs & Walking Sticks", "Hand-painted staffs, walking sticks, and painted swords.", ["Hand-painted staff with colorful faces and eyes", "Decorated wooden staffs with faces and flags", "Spiral painted wooden staff outdoors", "Hand-painted rainbow sword detail", "A costumed mannequin surrounded by painted walking sticks", "Costumed mannequin among painted walking sticks", "Queen James with a staff and painted portrait at night", "Queen James holding crossed painted swords in the gallery", "Ace of Swords painting and decorated staff on the worktable", "Outdoor display of paintings and decorated staffs"]], ["metal-outdoor-art", "Metal & Outdoor Art", "Painted metal, furniture, murals, and desert installations.", ["Painted metal cactus beside a hand-painted Kit Fox Cafe sign", "Fire-dancing angel sculpture by Queen James", "A brightly painted garden bench", "A colorful mural of a bearded figure in a top hat", "A pink and turquoise hand-painted tricycle", "Colorful figures painted on a corrugated metal building", "Brightly painted metal table bases beside a hula hoop", "A hand-painted table and chairs in an interior", "Painted platforms with multicolored stripes in the desert", "A Kitfox Cafe sign being painted with multicolored letters", "Hand-painted Kit Fox Cafe sign in warm desert light", "Hand-painted Kit Fox Cafe sign illuminated at night", "A multicolored bicycle frame being assembled", "The painted trailer glowing in golden desert light", "A rainbow-painted table and chairs with a vase of peacock feathers", "Painted table and chairs in the workshop at night", "A colorful round picnic table with curved seats", "A rainbow-painted outdoor structure against the desert landscape", "Brightly painted upright poles arranged in a planter", "A desert mountain mural with colorful patterns", "A wide view of the painted corrugated building", "A close view of the top-hatted mural figure", "Painted panels and a colorful mask beside the trailer", "The bearded figure mural with a ladder and fence", "A multicolored painted wooden picnic table", "A layered painted panel featuring a top-hatted figure", "Painted furniture and metal animal sculptures outside the colorful trailer", "A hand-painted tie-dye sign among art projects", "Rainbow painted pole planter beside the Paint Yoga trailer", "Paint Yoga trailer and its painted portrait in the desert", "Colorful hand-painted Paint Yoga trailer door"]], ["mixed-media-studio", "Mixed Media & Studio", "Resin, jewelry, wearable art, and a look around the studio.", ["A triangular resin pendant containing a scorpion", "Colorful resin art pieces with embedded insects", "A hat painted in rainbow colors", "A sculpted resin bowl with embedded insects and colorful details", "A visitor seated among colorful artwork at an outdoor art booth", "A rainbow-painted Tecopa Island ring displaying pendants", "An outdoor display of painted objects, sculpture and pictures", "A pink resin project containing insects and colorful painted details", "A colorful painted bicycle seen through a window in a shared screenshot", "Colorful resin art magnets displayed on a refrigerator", "A colorful mixed-media resin board on the art worktable", "A collection of handmade resin pendants on colorful cords", "A dog wearing a colorful beaded necklace and resin pendant", "A handmade beaded necklace with a scorpion resin pendant", "A painted mannequin face wearing glasses and a hat", "SIR FRANCES BACON - 2021", "PAN - 2022", "PEACOCK KING SHIELD AND SWORD - 2021", "PORKCHOP - 2021", "3RD EYE OPEN - 2021", "A visitor beside colorful painted chairs in the desert", "A visitor showing a decorated mirror on painted platforms", "Hula hooping with painted art panels in the desert", "A visitor holding painted panels while hula hooping", "Colorful mobile art display with handmade beads and paintings", "Queen James fire dancing beside the mobile art gallery"]]];
+const make=(tag,cls,copy)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(copy)e.textContent=copy;return e;};
+const cards=[...old.querySelectorAll(':scope > button[data-enlarge]')];
+const byAlt=new Map(cards.map(b=>[b.querySelector('img')?.alt,b]));
+const known=new Set(groups.flatMap(g=>g[3]));
+if(byAlt.size!==cards.length||groups.some(g=>g[3].slice(0,4).some(label=>!byAlt.has(label))))return;
+const art=make('section');art.id='artwork';art.setAttribute('aria-labelledby','artwork-title');
+const title=make('h2','','Queen James’s Artwork');title.id='artwork-title';art.append(title,make('p','','Tap a photo to enlarge it, or open a category to see more.'));
+groups.forEach(([id,label,desc,alts],i)=>{
+ const photos=alts.map(a=>byAlt.get(a)).filter(Boolean);
+ if(i===groups.length-1)photos.push(...cards.filter(b=>!known.has(b.querySelector('img')?.alt)));
+ const category=make('section','art-category');category.id=id;category.setAttribute('aria-labelledby',id+'-title');
+ const heading=make('h3','',label);heading.id=id+'-title';
+ const grid=make('div','art-grid');grid.append(...photos.slice(0,4));category.append(heading,make('p','',desc),grid);
+ if(photos.length>4){
+  const more=make('details'),summary=make('summary'),plus=make('span','',`Show ${photos.length-4} more: ${label}`),less=make('span','','Show fewer: '+label);
+  const rest=make('div','art-grid');less.hidden=true;summary.append(plus,less);
+  rest.append(...photos.slice(4));more.append(summary,rest);
+  more.addEventListener('toggle',()=>{plus.hidden=more.open;less.hidden=!more.open;});
+  category.append(more);
+ }
+ art.append(category);
+});
+old.replaceWith(art);
+const focusArtwork=()=>{if(['artwork',...groups.map(g=>g[0])].includes(location.hash.slice(1)))document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});};
+focusArtwork();
+})();</script>
+
+{%- endraw -%}
+</body>{%- endcapture -%}
+{{- original | replace_first: collage_start, short_then_collage | replace_first: '</body>', artwork_gallery_end -}}
+
