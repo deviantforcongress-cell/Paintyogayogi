@@ -132,6 +132,9 @@ const known=new Set(groups.flatMap(g=>g[3]));
 if(byAlt.size!==cards.length||groups.some(g=>g[3].slice(0,4).some(label=>!byAlt.has(label))))return;
 const art=make('section');art.id='artwork';art.setAttribute('aria-labelledby','artwork-title');
 const title=make('h2','','Queen James’s Artwork');title.id='artwork-title';art.append(title,make('p','','Tap a photo to enlarge it, or open a category to see more.'));
+const jump=make('nav','py-jump py-art-jump');jump.setAttribute('aria-label','Jump to an artwork category');
+groups.forEach(([id,label])=>{const link=make('a','',label);link.href='#'+id;jump.append(link);});
+art.append(jump);
 groups.forEach(([id,label,desc,alts],i)=>{
  const photos=alts.map(a=>byAlt.get(a)).filter(Boolean);
  if(i===groups.length-1)photos.push(...cards.filter(b=>!known.has(b.querySelector('img')?.alt)));
@@ -153,5 +156,12 @@ focusArtwork();
 })();</script>
 
 </body>{% endcapture -%}
-{{- original | replace_first: collage_start, short_then_collage | replace_first: '</body>', artwork_gallery_end -}}
+{%- capture page_jump %}<main><style>
+.py-jump{display:flex;flex-wrap:wrap;justify-content:center;gap:.48rem;margin:.7rem auto 1rem;padding:0 .65rem;max-width:64rem}
+.py-jump a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.45rem .72rem;border:1px solid #aad3cf;border-radius:.58rem;background:#08363e;color:#fff;font-weight:750;line-height:1.25;text-decoration:none;text-align:center}
+.py-jump a:hover{background:#176065}.py-jump a:focus-visible{outline:3px solid #ffe18c;outline-offset:3px}
+#tecopa-island,#contact{scroll-margin-top:1rem}
+@media(max-width:480px){.py-top-jump a{flex:1 1 42%}.py-art-jump a{flex:1 1 42%}}
+</style><nav class="py-jump py-top-jump" aria-label="Quick links"><a href="#artwork">Artwork</a><a href="#tecopa-island">Tecopa Island videos</a><a href="#contact">Book Paint Yoga</a></nav>{%- endcapture -%}
+{{- original | replace_first: '<main>', page_jump | replace_first: collage_start, short_then_collage | replace_first: '</body>', artwork_gallery_end -}}
 
