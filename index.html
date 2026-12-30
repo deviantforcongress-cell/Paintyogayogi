@@ -25,6 +25,20 @@ layout: null
 #py-video-screen iframe {display:block;margin:auto;border:0;width:100%;max-height:66vh;max-height:66dvh;aspect-ratio:16/9;background:#000}
 #py-video-screen.py-is-short iframe {width:min(100%,18rem,37vh);width:min(100%,18rem,37dvh);aspect-ratio:9/16}
 </style>
+<style>
+#paint-yogi{box-sizing:border-box;max-width:48rem;margin:1.25rem auto;padding:1.2rem clamp(1rem,4vw,2rem);border:1px solid #aad3cf;border-radius:1rem;background:#08363e;color:#fff;text-align:center;scroll-margin-top:1rem}
+#paint-yogi h2{color:#ffe18c;font-size:clamp(1.6rem,5vw,2.2rem);margin:.35rem 0}
+#paint-yogi p{color:#fff;margin:.45rem auto;max-width:48ch;font-size:1.06rem;line-height:1.5}
+#paint-yogi a{color:#fff;text-decoration:underline;text-underline-offset:.2em}
+#paint-yogi .py-jump{margin:.8rem 0 0;padding:0}
+#paint-yogi .py-jump a:first-child{background:#ffe18c;color:#08363e;text-decoration:none}
+</style>
+<section id="paint-yogi" aria-labelledby="paint-yogi-title">
+<p>Jaye Beldo · <a href="https://theartguardian.com/">The Art Guardian</a></p>
+<h2 id="paint-yogi-title">The Paint Yogi</h2>
+<p>Jaye takes a closer look at Queen James’s murals, portraits, cartoons and painted walking sticks.</p>
+<div class="py-jump"><a href="https://www.patreon.com/alightallitsown/posts/paint-yogi-169077756">Read the article on Patreon</a><a href="https://theartguardian.com/#archive?story=24">View on The Art Guardian</a></div>
+</section>
 <section id="tecopa-island" aria-labelledby="py-episodes-title">
 <h2 id="py-episodes-title">Tecopa Island</h2>
 <div class="py-video-grid">
@@ -188,6 +202,6 @@ focusArtwork();
 .py-jump a:hover{background:#176065}.py-jump a:focus-visible{outline:3px solid #ffe18c;outline-offset:3px}
 #tecopa-island,#contact{scroll-margin-top:1rem}
 @media(max-width:480px){.py-top-jump a{flex:1 1 42%}.py-art-jump a{flex:1 1 42%}}
-</style><nav class="py-jump py-top-jump" aria-label="Quick links"><a href="#artwork">Artwork</a><a href="#tecopa-island">Tecopa Island videos</a><a href="#contact">Book Paint Yoga</a></nav>{%- endcapture -%}
+</style><nav class="py-jump py-top-jump" aria-label="Quick links"><a href="#artwork">Artwork</a><a href="#tecopa-island">Tecopa Island videos</a><a href="#paint-yogi">The Paint Yogi article</a><a href="#contact">Book Paint Yoga</a></nav>{%- endcapture -%}
 {{- original | replace_first: '<main>', page_jump | replace_first: collage_start, short_then_collage | replace_first: '</body>', artwork_gallery_end -}}
 
