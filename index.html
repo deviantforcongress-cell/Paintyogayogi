@@ -26,12 +26,11 @@ layout: null
 #py-video-screen.py-is-short iframe {width:min(100%,18rem,37vh);width:min(100%,18rem,37dvh);aspect-ratio:9/16}
 </style>
 <style>
-#paint-yogi{box-sizing:border-box;max-width:48rem;margin:1.25rem auto;padding:1.2rem clamp(1rem,4vw,2rem);border:1px solid #aad3cf;border-radius:1rem;background:#08363e;color:#fff;text-align:center;scroll-margin-top:1rem}
-#paint-yogi h2{color:#ffe18c;font-size:clamp(1.6rem,5vw,2.2rem);margin:.35rem 0}
-#paint-yogi p{color:#fff;margin:.45rem auto;max-width:48ch;font-size:1.06rem;line-height:1.5}
-#paint-yogi a{color:#fff;text-decoration:underline;text-underline-offset:.2em}
-#paint-yogi .py-jump{margin:.8rem 0 0;padding:0}
-#paint-yogi .py-jump a:first-child{background:#ffe18c;color:#08363e;text-decoration:none}
+.py-jaye-photo {min-width:0;text-align:center;align-self:start}
+.py-jaye-photo .photo {display:block;width:100%;margin:0 auto}
+.py-jaye-site {display:inline-block;margin:.45rem auto 0;padding:.35rem .5rem;font-size:.95rem;text-decoration:underline;text-underline-offset:.16em}
+#paint-yogi {font-size:.92rem;line-height:1.5;margin:1rem 0 0;padding-top:.6rem;border-top:1px solid currentColor;scroll-margin-top:1rem}
+#paint-yogi a {text-decoration:underline;text-underline-offset:.16em}
 </style>
 <section id="tecopa-island" aria-labelledby="py-episodes-title">
 <h2 id="py-episodes-title">Tecopa Island</h2>
@@ -66,16 +65,7 @@ layout: null
 </article>
 </div>
 </section>
-<section id="paint-yogi" aria-labelledby="paint-yogi-title">
-<p><strong>Jaye Beldo</strong></p>
-<div class="py-jump"><a href="https://theartguardian.com/">Visit Jaye’s website: The Art Guardian</a></div>
-<p>Featured article about Queen James</p>
-<h2 id="paint-yogi-title">The Paint Yogi Hula Hoops Antonin Artaud Back to Life!</h2>
-<p>The Tecopa Tattler · December 29, 2026</p>
-<p>Jaye brings a fifty-cent library book to Death Valley. Queen James brings Antonin Artaud to life with a reading and a hula hoop.</p>
-<div class="py-jump"><a href="https://tecopatattler.substack.com/p/the-tecopa-tattler-the-paint-yogi">Read the new Tattler article</a><a href="https://theartguardian.com/#tattler-paint-yogi">View on The Art Guardian</a></div>
-<p>Earlier profile · <a href="https://theartguardian.com/#archive?story=24">The Paint Yogi</a> (September 9)</p>
-</section>
+<p id="paint-yogi" hidden><em>A little satire from the Tecopa Tattler:</em> <a href="https://theartguardian.com/#tattler-paint-yogi">The Paint Yogi Hula Hoops Antonin Artaud Back to Life!</a> · <a href="https://tecopatattler.substack.com/p/the-tecopa-tattler-the-paint-yogi">Original article</a> (December 29, 2026).</p>
 <dialog id="py-video-dialog" aria-labelledby="py-video-dialog-title">
 <form method="dialog"><button autofocus>Close video</button></form>
 <h2 id="py-video-dialog-title">Video</h2>
@@ -203,8 +193,22 @@ focusArtwork();
   const profileHeading=[...document.querySelectorAll('section.stories h2')].find(h=>h.textContent.trim()==="Through Jaye B.'s eyes");
   const profile=profileHeading?.closest('section.stories'), article=document.getElementById('paint-yogi');
   if(!profile||!article)return;
-  profile.after(article);
-  if(location.hash==='#paint-yogi')requestAnimationFrame(()=>article.scrollIntoView({block:'start',behavior:'instant'}));
+  const photo=profile.querySelector(':scope > button.photo');
+  const copy=profileHeading.parentElement;
+  if(!photo||!copy)return;
+  const figure=document.createElement('div');
+  figure.className='py-jaye-photo';
+  photo.before(figure);
+  figure.append(photo);
+  const website=document.createElement('a');
+  website.className='py-jaye-site';
+  website.href='https://theartguardian.com/';
+  website.textContent='The Art Guardian ↗';
+  figure.append(website);
+  profile.id='jaye';
+  copy.append(article);
+  article.hidden=false;
+  if(location.hash==='#paint-yogi'||location.hash==='#jaye')requestAnimationFrame(()=>document.querySelector(location.hash)?.scrollIntoView({block:'start',behavior:'instant'}));
 })();</script>
 
 </body>{% endcapture -%}
@@ -214,6 +218,6 @@ focusArtwork();
 .py-jump a:hover{background:#176065}.py-jump a:focus-visible{outline:3px solid #ffe18c;outline-offset:3px}
 #tecopa-island,#contact{scroll-margin-top:1rem}
 @media(max-width:480px){.py-top-jump a{flex:1 1 42%}.py-art-jump a{flex:1 1 42%}}
-</style><nav class="py-jump py-top-jump" aria-label="Quick links"><a href="#artwork">Artwork</a><a href="#tecopa-island">Tecopa Island videos</a><a href="#paint-yogi">The Paint Yogi article</a><a href="#contact">Book Paint Yoga</a></nav>{%- endcapture -%}
+</style><nav class="py-jump py-top-jump" aria-label="Quick links"><a href="#artwork">Artwork</a><a href="#tecopa-island">Tecopa Island videos</a><a href="#contact">Book Paint Yoga</a></nav>{%- endcapture -%}
 {{- original | replace_first: '<main>', page_jump | replace_first: collage_start, short_then_collage | replace_first: '</body>', artwork_gallery_end -}}
 
